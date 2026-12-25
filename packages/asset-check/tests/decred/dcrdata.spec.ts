@@ -139,5 +139,36 @@ describe('DecredDcrdataAssetHealthCheckParam', () => {
 
       await expect(param.updateStatus()).rejects.toThrow('network timeout');
     });
+
+    /**
+     * @target DecredDcrdataAssetHealthCheckParam should configure a default HTTP timeout and allow overriding it
+     * @dependencies
+     * - axios
+     * @scenario
+     * - instantiate with default timeout and with a custom timeout value
+     * @expected
+     * - sets client.defaults.timeout to 15000 by default and to the custom value when provided
+     */
+    it('should configure default and custom HTTP request timeouts', () => {
+      const defaultParam = new TestDecredDcrdataAssetHealthCheck(
+        DECRED_NATIVE_ASSET,
+        address,
+        500_000_000n,
+        100_000_000n,
+        'https://data.dcr.pw',
+      );
+      expect(defaultParam.getClient().defaults.timeout).toBe(15_000);
+
+      const customParam = new TestDecredDcrdataAssetHealthCheck(
+        DECRED_NATIVE_ASSET,
+        address,
+        500_000_000n,
+        100_000_000n,
+        'https://data.dcr.pw',
+        8,
+        5_000,
+      );
+      expect(customParam.getClient().defaults.timeout).toBe(5_000);
+    });
   });
 });

@@ -3,6 +3,8 @@ import axios, { Axios } from '@rosen-clients/rate-limited-axios';
 import { AbstractAssetHealthCheckParam } from '../abstract';
 import { DECRED_NATIVE_ASSET } from '../constants';
 
+const DEFAULT_DCRDATA_TIMEOUT_MS = 15_000;
+
 export class DecredDcrdataAssetHealthCheckParam extends AbstractAssetHealthCheckParam {
   protected client: Axios;
 
@@ -14,6 +16,7 @@ export class DecredDcrdataAssetHealthCheckParam extends AbstractAssetHealthCheck
    * @param criticalThreshold critical threshold in atoms
    * @param dcrdataUrl base URL of the dcrdata or compatible explorer API
    * @param assetDecimal number of decimal places (default 8 for DCR)
+   * @param timeout HTTP request timeout in milliseconds (default 15000)
    */
   constructor(
     assetName: string,
@@ -22,6 +25,7 @@ export class DecredDcrdataAssetHealthCheckParam extends AbstractAssetHealthCheck
     criticalThreshold: bigint,
     dcrdataUrl: string,
     assetDecimal = 8,
+    timeout = DEFAULT_DCRDATA_TIMEOUT_MS,
   ) {
     super(
       'Decred',
@@ -34,6 +38,7 @@ export class DecredDcrdataAssetHealthCheckParam extends AbstractAssetHealthCheck
     );
     this.client = axios.create({
       baseURL: dcrdataUrl,
+      timeout,
     });
   }
 
